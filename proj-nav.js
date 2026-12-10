@@ -4,6 +4,7 @@
    match the project's folder name. Nothing else needs to change —
    every page's Prev/Next links and titles are generated from this list. */
 var PROJECT_SEQUENCE = [
+  { slug: 'moscow-city-golf-club',             title: 'Moscow City Golf Club' },
   { slug: 'architecture-at-the-intersection', title: 'Architecture at the Intersection of Destination and Transition' },
   { slug: 'a-zenith-factory-showroom',         title: 'A-Zenith Factory Showroom' },
   { slug: 'guangzhou-fashion-headquarters',     title: 'Guangzhou Fashion Headquarters' },

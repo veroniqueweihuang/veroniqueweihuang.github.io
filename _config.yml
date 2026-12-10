@@ -1,0 +1,33 @@
+# ─────────────────────────────────────────────────────────────
+#  Site settings — GitHub Pages reads this automatically.
+#  Only the Note section uses it; every other page is plain HTML.
+# ─────────────────────────────────────────────────────────────
+title: Veronique Wei Huang
+description: Architect, among other things. Notes on buildings, cities and drawing.
+url: "https://veroniquehuangwei.com"
+author: Veronique Wei Huang
+
+# Note addresses look like  /note/2026/my-note-title/
+permalink: /note/:year/:title/
+
+markdown: kramdown
+timezone: Asia/Kuala_Lumpur
+
+plugins:
+  - jekyll-feed
+
+# RSS feed so people can follow the notes in a reader app
+feed:
+  path: note/feed.xml
+
+# Every file in _posts uses the "post" layout unless it says otherwise
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+exclude:
+  - NOTE-GUIDE.md
+  - README.md
