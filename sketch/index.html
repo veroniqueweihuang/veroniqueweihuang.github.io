@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sketch — Veronique Wei Huang</title>
+<meta name="description" content="Hand drawings and sketches by Veronique Wei Huang.">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script src="../protect.js" defer></script>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="site-name" href="../">Veronique Wei Huang</a>
+    <nav>
+      <a href="../">Works</a>
+      <a class="active" href="../sketch/">Sketch</a>
+      <a href="../note/">Note</a>
+      <a href="../#about">About</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+  </div>
+  <div class="rule"></div>
+</header>
+
+<section class="sketch-intro">
+  <h1 class="sketch-title">Sketch<span>.</span></h1>
+  <p class="sketch-note">Drawn by hand — travels, buildings, details and the odd daydream.</p>
+</section>
+
+<div class="sketch-filters" id="filters"></div>
+<div class="sketch-wall" id="wall"></div>
+
+<div id="lightbox">
+  <span class="lb-close" onclick="closeLb()">&#215;</span>
+  <button class="lb-arrow lb-prev" onclick="lbStep(-1)" aria-label="Previous">&#8592;</button>
+  <img id="lb-img" alt="">
+  <p class="lb-cap" id="lb-cap"></p>
+  <button class="lb-arrow lb-next" onclick="lbStep(1)" aria-label="Next">&#8594;</button>
+</div>
+
+<footer class="site-foot bleed">
+  <div class="foot-row">
+    <span>© 2026 Veronique Wei Huang</span>
+  </div>
+</footer>
+
+<script>
+/* ═════════════════════════════════════════════════════════════════
+   YOUR SKETCHES
+   1. Put the scanned drawings in  images/sketch/
+   2. Add one line per drawing below (any order you like).
+      src   – file name inside images/sketch/
+      title – short caption
+      place – where / what (optional)
+      year  – (optional)
+      tag   – used for the filter buttons, e.g. 'Travel', 'Buildings', 'Details'
+   Drawings that don't exist yet show as a striped placeholder,
+   so you can see the layout before uploading.
+   ═════════════════════════════════════════════════════════════════ */
+const SKETCHES = [
+  { src:'sketch_01.jpg', title:'Sketch 01', place:'',  year:'2025', tag:'Travel'    },
+  { src:'sketch_02.jpg', title:'Sketch 02', place:'',  year:'2025', tag:'Buildings' },
+  { src:'sketch_03.jpg', title:'Sketch 03', place:'',  year:'2024', tag:'Details'   },
+  { src:'sketch_04.jpg', title:'Sketch 04', place:'',  year:'2024', tag:'Travel'    },
+  { src:'sketch_05.jpg', title:'Sketch 05', place:'',  year:'2023', tag:'Buildings' },
+  { src:'sketch_06.jpg', title:'Sketch 06', place:'',  year:'2023', tag:'Details'   },
+];
+
+const wall = document.getElementById('wall');
+const filters = document.getElementById('filters');
+const tilts = ['-1.4deg','1.1deg','-0.6deg','1.6deg','-1deg','0.7deg'];
+const ratios = ['4/5','3/4','1/1','4/3','5/7','3/2'];
+let visible = [];
+
+function render(tag){
+  wall.innerHTML = '';
+  visible = SKETCHES.filter(s => !tag || tag === 'All' || s.tag === tag);
+  if (!visible.length) { wall.innerHTML = '<p class="sketch-empty">More drawings coming soon.</p>'; return; }
+  visible.forEach((s,i) => {
+    const fig = document.createElement('figure');
+    fig.className = 'sketch';
+    fig.style.setProperty('--tilt', tilts[i % tilts.length]);
+    fig.style.setProperty('--ratio', ratios[i % ratios.length]);
+    const img = new Image();
+    img.src = '../images/sketch/' + s.src;
+    img.alt = s.title;
+    img.loading = 'lazy';
+    img.onerror = () => {
+      fig.classList.add('missing');
+      img.replaceWith(Object.assign(document.createElement('div'), {className:'ph', innerHTML:'images/sketch/<br>' + s.src}));
+    };
+    const cap = document.createElement('figcaption');
+    cap.innerHTML = `<span>${s.title}${s.place ? ' — ' + s.place : ''}</span><span>${s.year || ''}</span>`;
+    fig.append(img, cap);
+    fig.addEventListener('click', () => { if (!fig.classList.contains('missing')) openLb(i); });
+    wall.appendChild(fig);
+  });
+}
+
+/* filter chips (only if more than one tag) */
+const tags = [...new Set(SKETCHES.map(s => s.tag).filter(Boolean))];
+if (tags.length > 1) {
+  ['All', ...tags].forEach((t,i) => {
+    const b = document.createElement('button');
+    b.className = 'chip' + (i === 0 ? ' on' : '');
+    b.textContent = t;
+    b.onclick = () => { document.querySelectorAll('.chip').forEach(c => c.classList.remove('on')); b.classList.add('on'); render(t); };
+    filters.appendChild(b);
+  });
+}
+render('All');
+
+/* lightbox */
+let lbI = 0;
+const lb = document.getElementById('lightbox');
+function openLb(i){ lbI = i; showLb(); lb.classList.add('open'); }
+function closeLb(){ lb.classList.remove('open'); }
+function lbStep(d){ lbI = (lbI + d + visible.length) % visible.length; showLb(); }
+function showLb(){
+  const s = visible[lbI];
+  document.getElementById('lb-img').src = '../images/sketch/' + s.src;
+  document.getElementById('lb-cap').textContent = [s.title, s.place, s.year].filter(Boolean).join(' · ');
+}
+lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+document.addEventListener('keydown', e => {
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'Escape') closeLb();
+  if (e.key === 'ArrowLeft') lbStep(-1);
+  if (e.key === 'ArrowRight') lbStep(1);
+});
+</script>
+</body>
+</html>

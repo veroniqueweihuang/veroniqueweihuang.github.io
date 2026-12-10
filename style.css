@@ -101,7 +101,8 @@ nav a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
   /* one fine ground line across the full width of the screen */
   background:linear-gradient(var(--ink),var(--ink)) 0 calc(102 * var(--u)) / 100% 1px no-repeat;
 }
-.street-svg{position:relative;display:inline-block;vertical-align:top;height:calc(112 * var(--u));width:calc(348 * var(--u))}
+.street picture{display:contents}
+.street-svg{position:relative;display:inline-block;vertical-align:top;max-width:none;height:calc(112 * var(--u));width:calc(348 * var(--u))}
 .street-quote{
   position:absolute;z-index:2;text-align:right;
   right:max(3vw, calc((100vw - 1440px) / 2 + 43px));top:clamp(14px,1.8vw,24px);
@@ -110,12 +111,6 @@ nav a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .street-quote p{text-wrap:balance;font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(15px,1.25vw,18px);line-height:1.4;color:var(--ink)}
 .street-quote cite{display:block;margin-top:.45rem;font-family:var(--mono);font-style:normal;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--mid)}
 .street-quote cite::before{content:'— '}
-.street .cloud{animation:drift 28s ease-in-out infinite alternate}
-.street .cloud.c1{animation-duration:36s;animation-direction:alternate-reverse}
-.street .cloud.c2{animation-duration:44s}
-@keyframes drift{from{transform:translateX(-42px)}to{transform:translateX(42px)}}
-.street .walker{animation:walk 80s linear infinite}
-@keyframes walk{from{transform:translateX(-18px)}to{transform:translateX(1044px)}}
 
 /* keep the footer at the bottom on short sections (About, Contact) */
 .sec{min-height:calc(100vh - 250px)}
@@ -130,16 +125,16 @@ nav a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
   font-family:var(--display);font-weight:850;
   font-variation-settings:'wdth' 62;font-stretch:62%;
   text-transform:uppercase;
-  font-size:clamp(26px,2.6vw,36px);line-height:1;
+  font-size:clamp(20px,1.8vw,26px);line-height:1;color:#2A2622;font-weight:700;
 }
 .sec-title sup{
   font-family:var(--mono);font-weight:400;font-size:.4em;
   vertical-align:top;margin-left:.3em;color:var(--red);letter-spacing:.04em;
 }
-.view-toggle{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
+.view-toggle{display:flex;border:1px solid var(--ink);border-radius:999px;overflow:hidden}
 .view-toggle button{
-  font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;
-  background:transparent;border:0;padding:7px 14px;cursor:pointer;color:var(--ink);
+  font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;
+  background:transparent;border:0;padding:5px 11px;cursor:pointer;color:var(--ink);
 }
 .view-toggle button.on{background:var(--ink);color:var(--paper)}
 
@@ -178,9 +173,9 @@ nav a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
   padding:14px 16px 16px;flex:1;
 }
 .card-title{
-  font-family:var(--display);font-weight:750;
+  font-family:var(--display);font-weight:600;color:#2A2622;
   font-variation-settings:'wdth' 80;font-stretch:80%;
-  font-size:clamp(18px,1.6vw,23px);line-height:1.08;
+  font-size:clamp(15px,1.25vw,18px);line-height:1.12;
   text-transform:uppercase;letter-spacing:.005em;
   transition:color .18s;
 }
@@ -242,9 +237,9 @@ nav a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .row .r-no,.row .r-type,.row .r-year{font-family:var(--mono);font-size:12px;color:var(--mid);text-transform:uppercase}
 .row .r-year{text-align:right}
 .row .r-title{
-  font-family:var(--display);font-weight:700;
+  font-family:var(--display);font-weight:500;
   font-variation-settings:'wdth' 78;font-stretch:78%;
-  font-size:clamp(18px,2vw,26px);line-height:1.1;text-transform:uppercase;
+  font-size:clamp(15px,1.4vw,19px);line-height:1.15;text-transform:uppercase;
 }
 .row:hover{background:var(--ink);color:var(--paper);padding-inline:12px}
 .row:hover .r-no,.row:hover .r-type,.row:hover .r-year{color:var(--paper)}
@@ -389,6 +384,9 @@ nav a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 }
 .sketch-empty{font-family:var(--mono);font-size:13px;color:var(--mid);padding:40px 0}
 
+.note-empty{min-height:calc(100vh - 520px)}
+.sketch-intro + .wip-banner{margin-top:0}
+
 /* ═══ JOURNAL — list ═══ */
 .journal-list{display:flex;flex-direction:column}
 .post-kind{
@@ -495,11 +493,11 @@ nav a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
   display:flex;flex-direction:column;align-items:center;justify-content:center;
 }
 .proj-title{
-  font-family:var(--display);font-weight:850;
-  font-variation-settings:'wdth' 66;font-stretch:66%;
+  font-family:var(--display);font-weight:600;
+  font-variation-settings:'wdth' 72;font-stretch:72%;
   text-transform:uppercase;
-  font-size:clamp(24px,2.6vw,36px);
-  letter-spacing:.005em;color:var(--ink);line-height:1.05;
+  font-size:clamp(20px,2vw,28px);
+  letter-spacing:.01em;color:#2A2622;line-height:1.1;
   white-space:normal;text-align:center;width:100%;
   text-wrap:balance;
 }
@@ -615,6 +613,8 @@ nav a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 }
 @media(max-width:680px){
   .proj-columns{grid-template-columns:1fr}
+  .proj-columns.template-b .proj-col{width:100%}
+  #quanzhou-col-wrap{width:100% !important}
   .proj-columns .proj-col:last-child .col-label{margin-left:0}
   .proj-info{grid-template-columns:1fr;gap:2.5rem}
   .proj-close-btn{top:auto;bottom:1.2rem;right:1.2rem}
@@ -649,9 +649,12 @@ nav a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
   .proj-title-wrap,.sketch-intro,.list-head,.proj-copyright,.post-body hr{border-width:1px}
   .contact-box{box-shadow:5px 5px 0 var(--ink)}
   .site-name{font-weight:700}
-  .sec-title,.sketch-title,.contact-big,.post-title{font-weight:700}
-  .proj-title,.about-lede{font-weight:700}
-  .card-title,.r-title,.entry-title{font-weight:600}
+  .sketch-title,.contact-big,.post-title{font-weight:700}
+  .sec-title{font-size:20px}
+  .about-lede{font-weight:700}
+  .proj-title{font-size:20px}
+  .card-title{font-size:15px}
+  .entry-title{font-weight:600}
   nav a{color:#2A2622}
   nav a.active{background:#2A2622;border-color:#2A2622}
   .col-label,.cv h4,.specs h3{background:#2A2622}
@@ -661,6 +664,5 @@ nav a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 }
 
 @media(prefers-reduced-motion:reduce){
-  .street .cloud,.street .walker{animation:none}
   *{transition:none!important}
 }
